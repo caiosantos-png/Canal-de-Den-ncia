@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canal de Denúncia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+
+  <header class="header">
+    <div class="seal" aria-hidden="true">
+      <img src="logo.png.png" alt="" width="56" height="56">
+    </div>
+    <p class="eyebrow">Canal de Denúncia</p>
+    <h1>Um espaço seguro para reportar<br>o que não está certo</h1>
+    <p class="subhead">Todas as informações serão tratadas de forma confidencial. A empresa não admite qualquer forma de retaliação contra os denunciantes que atuem de boa-fé.
+    </p>
+  </header>
+
+  <main class="card">
+
+    <form id="report-form" novalidate>
+
+      <fieldset class="mode-toggle">
+        <legend>Como você quer denunciar?</legend>
+        <div class="toggle-group" role="radiogroup" aria-label="Tipo de denúncia">
+          <label class="toggle-option">
+            <input type="radio" name="tipo" value="anonima" checked>
+            <span>Anônima</span>
+          </label>
+          <label class="toggle-option">
+            <input type="radio" name="tipo" value="identificada">
+            <span>Identificada</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="tipo-ocorrencia">Tipo da ocorrência</label>
+        <input type="text" id="tipo-ocorrencia" name="tipo_ocorrencia" maxlength="50"
+          placeholder="Ex.: Assédio moral, Discriminação, Fraude..." required>
+        <span class="char-counter" id="tipo-ocorrencia-counter">0/50</span>
+      </div>
+
+      <div class="identified-fields" id="identified-fields" hidden>
+        <div class="field">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Seu nome">
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="seu@email.com">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="descricao">Descreva a denúncia</label>
+        <textarea id="descricao" name="descricao" rows="9" maxlength="4000" required
+          placeholder="Descreva o que aconteceu, quando ocorreu e quem esteve envolvido, se souber. Quanto mais detalhes, mais fácil será a apuração."></textarea>
+        <span class="char-counter" id="descricao-counter">0/4000</span>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submit-btn">
+        <span class="btn-label">Enviar denúncia</span>
+      </button>
+
+      <p class="privacy-note" id="privacy-note">🔒 Na denúncia anônima, nenhum dado de identificação é registrado ou armazenado.</p>
+
+      <p class="error-message" id="error-message" hidden></p>
+
+    </form>
+
+    <div class="success-panel" id="success-panel" hidden>
+      <div class="success-seal">✓</div>
+      <h2>Denúncia registrada</h2>
+      <p>Guarde este código de protocolo. Ele é a única forma de acompanhar o andamento da sua denúncia.</p>
+      <p class="protocol-code" id="protocol-code"></p>
+      <p class="success-hint">Você pode consultar o andamento a qualquer momento em <a href="status.html">Consultar minha denúncia</a>.</p>
+      <button type="button" class="new-report-btn" id="new-report-btn">Enviar outra denúncia</button>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>Canal mantido pelo RH. Denúncias identificadas são acessadas apenas por responsáveis autorizados pela apuração.</p>
+    <div class="footer-actions">
+      <a href="status.html" class="admin-btn">Consultar minha denúncia</a>
+      <a href="admin.html" class="admin-btn">Acesso do RH</a>
+    </div>
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

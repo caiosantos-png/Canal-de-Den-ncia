@@ -1,0 +1,338 @@
+/* ===================================================================
+   admin.css — painel do RH
+   Reaproveita as variáveis definidas em style.css (mesmo arquivo é
+   carregado antes deste no admin.html), só acrescenta o que é
+   específico do painel: tela de login e dashboard/tabela.
+=================================================================== */
+
+.admin-body {
+  background: var(--color-bg);
+}
+
+.admin-page {
+  min-height: 100vh;
+}
+
+/* ---------- Tela de login ---------- */
+
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login-screen[hidden],
+.dashboard[hidden] {
+  display: none !important;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  box-shadow: 0 1px 2px rgba(22, 35, 31, 0.04), 0 12px 32px -16px rgba(22, 35, 31, 0.12);
+  text-align: center;
+}
+
+.login-card .seal {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+}
+
+.login-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  color: var(--color-primary-dark);
+  margin: 0 0 10px;
+}
+
+.login-card .subhead {
+  font-size: 13.5px;
+  margin: 0 auto 24px;
+}
+
+.login-card form {
+  text-align: left;
+}
+
+.login-hint {
+  font-size: 12px;
+  color: var(--color-ink-soft);
+  opacity: 0.8;
+  margin: 18px 0 0;
+}
+
+/* ---------- Dashboard ---------- */
+
+.dashboard {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.dashboard-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28px;
+  color: var(--color-primary-dark);
+  margin: 6px 0 0;
+}
+
+.dashboard-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.logged-user {
+  font-size: 13px;
+  color: var(--color-ink-soft);
+}
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-ink-soft);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.logout-btn:hover {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+/* ---------- Filtros ---------- */
+
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 6px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 4px;
+}
+
+.filter-tab {
+  background: transparent;
+  border: none;
+  border-radius: calc(var(--radius-md) - 4px);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.filter-tab.is-active {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.refresh-btn {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary-dark);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.refresh-btn:hover { border-color: var(--color-primary); }
+
+/* ---------- Lista de denúncias ---------- */
+
+.loading-note,
+.empty-note {
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-ink-soft);
+  padding: 32px 0;
+}
+
+.report-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.report-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+}
+
+.report-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.report-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.report-protocol {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--color-accent);
+}
+
+.report-date {
+  font-size: 12.5px;
+  color: var(--color-ink-soft);
+}
+
+.report-badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.report-badge.tipo-anonima {
+  background: #EFE6D4;
+  color: #8A6A1F;
+}
+
+.report-badge.tipo-identificada {
+  background: #DCE9E4;
+  color: var(--color-primary-dark);
+}
+
+.report-who {
+  font-size: 13px;
+  color: var(--color-ink-soft);
+  margin: 0 0 4px;
+}
+
+.report-occurrence {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.report-desc {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--color-ink);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  margin: 12px 0 16px;
+}
+
+.report-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.report-card-bottom .status-saved-note {
+  margin-left: auto;
+}
+
+.delete-btn {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-danger);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.delete-btn:hover {
+  background: #F7EBEA;
+  border-color: var(--color-danger);
+}
+
+.delete-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.status-select {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-ink);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+.status-select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(47, 93, 82, 0.15);
+}
+
+.status-saved-note {
+  font-size: 12px;
+  color: var(--color-primary-dark);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.status-saved-note.is-visible {
+  opacity: 1;
+}
+
+@media (max-width: 560px) {
+  .dashboard-header { flex-direction: column; }
+  .report-card-bottom { flex-wrap: wrap; }
+}

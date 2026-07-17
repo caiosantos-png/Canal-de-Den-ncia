@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel RH — Canal de Denúncia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-page">
+
+  <!-- ---------- TELA DE LOGIN ---------- -->
+  <section class="login-screen" id="login-screen">
+    <div class="login-card">
+      <div class="seal" aria-hidden="true">
+        <img src="logo.png.png" alt="" width="48" height="48">
+      </div>
+      <p class="eyebrow">Acesso restrito</p>
+      <h1 class="login-title">Painel do RH</h1>
+      <p class="subhead">Entre com a conta cadastrada para visualizar as denúncias recebidas.</p>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="submit-btn" id="login-btn">
+          <span class="btn-label">Entrar</span>
+        </button>
+        <p class="error-message" id="login-error" hidden></p>
+      </form>
+      <p class="login-hint">Contas de acesso são criadas pelo administrador do sistema.</p>
+    </div>
+  </section>
+
+  <!-- ---------- DASHBOARD ---------- -->
+  <section class="dashboard" id="dashboard" hidden>
+
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">Painel do RH</p>
+        <h1 class="dashboard-title">Denúncias recebidas</h1>
+      </div>
+      <div class="dashboard-header-actions">
+        <span class="logged-user" id="logged-user"></span>
+        <button type="button" class="logout-btn" id="logout-btn">Sair</button>
+      </div>
+    </header>
+
+    <div class="filters">
+      <div class="filter-tabs" id="filter-tabs">
+        <button type="button" class="filter-tab is-active" data-status="todas">Todas</button>
+        <button type="button" class="filter-tab" data-status="pendente">Pendente</button>
+        <button type="button" class="filter-tab" data-status="em_analise">Em análise</button>
+        <button type="button" class="filter-tab" data-status="concluida">Concluída</button>
+      </div>
+      <button type="button" class="refresh-btn" id="refresh-btn">Atualizar</button>
+    </div>
+
+    <p class="loading-note" id="loading-note">Carregando denúncias...</p>
+    <p class="empty-note" id="empty-note" hidden>Nenhuma denúncia encontrada para este filtro.</p>
+
+    <div class="report-list" id="report-list"></div>
+
+  </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

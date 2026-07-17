@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultar Denúncia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="status.css">
+</head>
+<body>
+
+<div class="page">
+
+  <header class="header">
+    <div class="seal" aria-hidden="true">
+      <img src="logo.png.png" alt="" width="56" height="56">
+    </div>
+    <p class="eyebrow">Consultar Denúncia</p>
+    <h1>Acompanhe o andamento<br>da sua denúncia</h1>
+    <p class="subhead">Digite o código de protocolo que você recebeu no momento do envio.</p>
+  </header>
+
+  <main class="card">
+
+    <form id="consulta-form" novalidate>
+      <div class="field">
+        <label for="protocolo">Código de protocolo</label>
+        <input type="text" id="protocolo" name="protocolo" placeholder="Ex.: DN-7F3K9A2Q" required>
+      </div>
+
+      <button type="submit" class="submit-btn" id="consulta-btn">
+        <span class="btn-label">Consultar</span>
+      </button>
+
+      <p class="error-message" id="consulta-error" hidden></p>
+    </form>
+
+    <div class="resultado-panel" id="resultado-panel" hidden>
+      <div class="resultado-top">
+        <span class="status-badge" id="resultado-status"></span>
+        <span class="resultado-data" id="resultado-data"></span>
+      </div>
+      <p class="resultado-protocolo" id="resultado-protocolo"></p>
+      <p class="resultado-tipo-label">Tipo da ocorrência</p>
+      <p class="resultado-tipo" id="resultado-tipo"></p>
+      <p class="resultado-descricao-label">O que você descreveu</p>
+      <p class="resultado-descricao" id="resultado-descricao"></p>
+      <button type="button" class="new-report-btn" id="nova-consulta-btn">Consultar outro protocolo</button>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>As atualizações de status refletem o andamento da apuração feita pelo RH.</p>
+    <div class="footer-actions">
+      <a href="index.html" class="admin-btn">Voltar ao canal de denúncia</a>
+    </div>
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="status.js"></script>
+</body>
+</html>
